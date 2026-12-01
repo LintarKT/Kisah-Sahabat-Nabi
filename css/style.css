@@ -607,11 +607,7 @@ body.dark-mode .favorit-item {
   cursor: pointer;
 }
 
-
-
-
 @media screen and (max-width: 768px) {
-
   /* Navbar */
   .navbar {
     padding: 1rem 4%;
@@ -686,11 +682,7 @@ body.dark-mode .favorit-item {
   }
 }
 
-
-
-
 @media screen and (max-width: 480px) {
-
   body {
     overflow-x: hidden;
   }
@@ -842,4 +834,3 @@ body.dark-mode .favorit-item {
     right: 4%;
   }
 }
-

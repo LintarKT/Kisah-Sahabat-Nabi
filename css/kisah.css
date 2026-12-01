@@ -1,10 +1,3 @@
-/* =========================================================
-   kisah.css — gaya khusus halaman kisah sahabat
-   Pasang SETELAH style.css:
-   <link rel="stylesheet" href="style.css" />
-   <link rel="stylesheet" href="kisah.css" />
-   ========================================================= */
-
 :root {
   --kisah-hijau: #064d1b;
   --kisah-oranye: #f8a01d;
@@ -231,11 +224,7 @@ body.dark-mode .kisah-nav a:hover {
   color: #121212;
 }
 
-
-
 @media screen and (max-width: 768px) {
-
-  
   .kisah-hero {
     padding: 8rem 5% 3rem;
   }
@@ -257,13 +246,11 @@ body.dark-mode .kisah-nav a:hover {
     font-size: 1rem;
   }
 
-  
   .kisah-profil {
     gap: 0.8rem 1rem;
     padding: 1.2rem;
   }
 
-  
   .kisah-isi h2 {
     font-size: 1.4rem;
   }
@@ -272,22 +259,29 @@ body.dark-mode .kisah-nav a:hover {
     font-size: 1rem;
   }
 
-  
   .kisah-pelajaran {
     padding: 1.3rem;
   }
 
-  
   .kisah-nav a {
     padding: 0.8rem 1.2rem;
   }
 }
 
+footer {
+  background: #355b3d;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 7%;
+  font-size: 13px;
+}
 
-
+footer p {
+  color: #ffffff;
+  margin: 0;
+}
 
 @media screen and (max-width: 480px) {
-
   body {
     overflow-x: hidden;
   }
@@ -322,7 +316,6 @@ body.dark-mode .kisah-nav a:hover {
     padding: 1.5rem 5% 3rem;
   }
 
-  
   .kisah-profil {
     grid-template-columns: 1fr;
     gap: 0.6rem;
@@ -338,7 +331,6 @@ body.dark-mode .kisah-nav a:hover {
     font-size: 0.95rem;
   }
 
-  
   .kisah-isi h2 {
     font-size: 1.3rem;
     margin: 1.8rem 0 0.8rem;
@@ -349,14 +341,12 @@ body.dark-mode .kisah-nav a:hover {
     line-height: 1.8;
   }
 
- 
   .kisah-isi blockquote {
     padding: 1rem;
     margin: 1.2rem 0;
     font-size: 0.9rem;
   }
 
-  
   .kisah-pelajaran {
     margin-top: 2rem;
     padding: 1.1rem;
@@ -371,13 +361,11 @@ body.dark-mode .kisah-nav a:hover {
     line-height: 1.7;
   }
 
-  
   .kisah-sumber {
     font-size: 0.85rem;
     overflow-wrap: anywhere;
   }
 
-  
   .kisah-nav {
     flex-direction: column;
     gap: 0.8rem;
@@ -393,7 +381,3 @@ body.dark-mode .kisah-nav a:hover {
     font-size: 0.9rem;
   }
 }
-
-
-
-
