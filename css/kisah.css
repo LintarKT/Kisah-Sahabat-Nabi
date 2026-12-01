@@ -1,3 +1,10 @@
+/* =========================================================
+   kisah.css — gaya khusus halaman kisah sahabat
+   Pasang SETELAH style.css:
+   <link rel="stylesheet" href="style.css" />
+   <link rel="stylesheet" href="kisah.css" />
+   ========================================================= */
+
 :root {
   --kisah-hijau: #064d1b;
   --kisah-oranye: #f8a01d;
@@ -266,19 +273,6 @@ body.dark-mode .kisah-nav a:hover {
   .kisah-nav a {
     padding: 0.8rem 1.2rem;
   }
-}
-
-footer {
-  background: #355b3d;
-  color: #ffffff;
-  text-align: center;
-  padding: 24px 7%;
-  font-size: 13px;
-}
-
-footer p {
-  color: #ffffff;
-  margin: 0;
 }
 
 @media screen and (max-width: 480px) {
