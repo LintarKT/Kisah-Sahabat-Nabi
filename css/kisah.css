@@ -185,6 +185,19 @@ body.dark-mode {
   margin-bottom: 0.3rem;
 }
 
+footer {
+  background: #355b3d;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 7%;
+  font-size: 13px;
+}
+
+footer p {
+  color: #ffffff;
+  margin: 0;
+}
+
 /* ---------- Navigasi sebelumnya / berikutnya ---------- */
 .kisah-nav {
   display: flex;
