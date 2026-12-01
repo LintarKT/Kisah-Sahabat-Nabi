@@ -4,19 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tentang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/tentang.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <a href="../index.html" class="logo"> Kisah Para Sahabat Nabi. </a>
 
-      <nav class="nav-links">
-        <a href="../index.html">Beranda</a>
+  <body>
+    <nav class="navbar">
+      <a href="../index.html#beranda" class="navbar-logo"
+        >Kisah Para <span>Sahabat Nabi</span>.</a
+      >
+
+      <div class="navbar-nav">
+        <a href="../index.html#beranda">Beranda</a>
         <a href="../index.html#kisah-favorit">Kisah Favorit</a>
         <a href="daftarkisah.html">Daftar Kisah</a>
         <a href="tentang.html">Tentang</a>
-      </nav>
-    </header>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="search"><i data-feather="search"></i></a>
+        <a href="#" id="star"><i data-feather="star"></i></a>
+        <a href="#" id="sun"><i data-feather="sun"></i></a>
+      </div>
+
+      <div class="search-form">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Cari kisah sahabat..."
+        />
+        <label for="search-input"><i data-feather="search"></i></label>
+      </div>
+    </nav>
 
     <main>
       <section class="hero">
@@ -53,11 +79,12 @@
         <h2>Siapa Saja 10 Sahabat Nabi?</h2>
 
         <p>
-          Empat sahabat Nabi Muhammad ﷺ adalah Abu Bakar Ash-Shiddiq, Umar bin
-          Khattab, Utsman bin Affan, Ali bin Abi Thalib, Abdurrahman bin Auf,
-          Zubair bin Awwam, Thalhah bin Ubaidillah, Sa'ad bin Abi Waqqash, Sa'id
-          bin Zaid, dan Abu Ubaidah bin Jarrah. Mereka dikenal karena keimanan,
-          perjuangan, dan jasa mereka dalam sejarah Islam.
+          Sepuluh sahabat Nabi Muhammad ﷺ yang dibahas di sini adalah Abu Bakar
+          Ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, Ali bin Abi Thalib,
+          Abdurrahman bin Auf, Zubair bin Awwam, Thalhah bin Ubaidillah, Sa'ad
+          bin Abi Waqqash, Sa'id bin Zaid, dan Abu Ubaidah bin Jarrah. Mereka
+          dikenal karena keimanan, perjuangan, dan jasa mereka dalam sejarah
+          Islam.
         </p>
 
         <p>
@@ -77,7 +104,7 @@
           <article class="tujuan-item">
             <h3>Mengenal Sejarah</h3>
             <p>
-              Memberikan informasi tentang kehidupan dan perjuangan empat
+              Memberikan informasi tentang kehidupan dan perjuangan sepuluh
               sahabat Nabi.
             </p>
           </article>
@@ -104,5 +131,7 @@
     <footer>
       <p>© 2026 Kisah Para Sahabat Nabi. Media Pembelajaran Islam.</p>
     </footer>
+
+    <script src="../js/script.js"></script>
   </body>
 </html>
