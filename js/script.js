@@ -1,5 +1,8 @@
 feather.replace();
 
+/* =========================================================
+   TEMA & PENCARIAN
+   ========================================================= */
 const searchForm = document.querySelector(".search-form");
 const searchInput = document.querySelector("#search-input");
 const searchBtn = document.querySelector("#search");
@@ -87,6 +90,35 @@ if (searchBtn && searchForm && searchInput) {
   }
 }
 
+/* =========================================================
+   FAVORIT
+   ========================================================= */
+
+/* Jendela favorit dibuat otomatis kalau belum ada di halaman.
+   Dulu jendela ini hanya ada di index.html, sehingga ikon bintang
+   di halaman lain tidak melakukan apa-apa. */
+function pastikanModalFavorit() {
+  if (document.querySelector("#favorit-modal")) return;
+
+  const modal = document.createElement("div");
+  modal.className = "favorit-modal";
+  modal.id = "favorit-modal";
+  modal.innerHTML = `
+    <div class="favorit-modal-content">
+      <div class="favorit-modal-header">
+        <h3>Kisah Favorit Saya</h3>
+        <button id="close-favorit" type="button" aria-label="Tutup">
+          <i data-feather="x"></i>
+        </button>
+      </div>
+      <div id="favorit-list"></div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  feather.replace();
+}
+pastikanModalFavorit();
+
 const starBtn = document.querySelector("#star");
 const favoritModal = document.querySelector("#favorit-modal");
 const closeFavoritBtn = document.querySelector("#close-favorit");
@@ -94,9 +126,49 @@ const favoritList = document.querySelector("#favorit-list");
 
 const diSubfolderHtml = location.pathname.includes("/html/");
 
+/* ----- Pembantu: id dan alamat yang konsisten di semua halaman ----- */
+
+// "kisahabubakar.html" -> "abubakar" (sama dengan data-id di index.html)
+function idDariLink(href) {
+  const cocok = decodeURIComponent(href || "").match(/kisah([^/]+?)\.html/i);
+  return cocok ? cocok[1].toLowerCase() : null;
+}
+
+function normalisasiPath(path) {
+  if (!path) return "";
+  return path.replace(/^\.\.\//, "");
+}
+
+// Jadikan alamat kisah relatif terhadap folder utama situs: "html/kisahumar.html"
+function normalisasiLink(href) {
+  let link = normalisasiPath(href);
+  if (!link || link.startsWith("#") || link.startsWith("http")) return link;
+  if (!link.startsWith("html/")) link = "html/" + link;
+  return link;
+}
+
+function sesuaikanPathTampil(path) {
+  if (!path || path.startsWith("#") || path.startsWith("http")) return path;
+  return diSubfolderHtml ? "../" + path : path;
+}
+
+/* ----- Penyimpanan ----- */
+
 function ambilFavorit() {
   try {
-    return JSON.parse(localStorage.getItem("kisahFavorit")) || [];
+    const mentah = JSON.parse(localStorage.getItem("kisahFavorit")) || [];
+    const sudahAda = new Set();
+    const hasil = [];
+
+    // Rapikan data lama: samakan id dan alamat, buang duplikat
+    mentah.forEach((item) => {
+      const link = normalisasiLink(item.link);
+      const id = idDariLink(link) || item.id;
+      if (sudahAda.has(id)) return;
+      sudahAda.add(id);
+      hasil.push({ ...item, id, link });
+    });
+    return hasil;
   } catch (e) {
     return [];
   }
@@ -108,27 +180,50 @@ function simpanFavorit(data) {
   } catch (e) {}
 }
 
-function normalisasiPath(path) {
-  if (!path) return "";
-  return path.replace(/^\.\.\//, "");
+/* ----- Data dari kartu / dari halaman kisah ----- */
+
+function dataDariKartu(card) {
+  const judul = card.querySelector("h3")?.innerText || "Tanpa Judul";
+  const href = card.querySelector("a.cta")?.getAttribute("href");
+  const id =
+    idDariLink(href) ||
+    card.getAttribute("data-id") ||
+    judul.toLowerCase().trim().replace(/\s+/g, "-");
+
+  return {
+    id,
+    judul,
+    deskripsi: card.querySelector("p")?.innerText || "",
+    gambar: normalisasiPath(card.querySelector("img")?.getAttribute("src")),
+    link: normalisasiLink(href),
+  };
 }
 
-function sesuaikanPathTampil(path) {
-  if (!path || path.startsWith("#") || path.startsWith("http")) return path;
-  return diSubfolderHtml ? "../" + path : path;
+// Halaman isi kisah (kisahumar.html, dst.): data diambil dari bagian hero
+function dataHalamanKisah() {
+  const hero = document.querySelector(".kisah-hero");
+  if (!hero) return null;
+
+  const berkas = decodeURIComponent(location.pathname.split("/").pop());
+  return {
+    id: idDariLink(berkas) || berkas,
+    judul: hero.querySelector("h1")?.innerText || "Tanpa Judul",
+    deskripsi: hero.querySelector("p")?.innerText || "",
+    gambar: normalisasiPath(hero.querySelector("img")?.getAttribute("src")),
+    link: "html/" + berkas,
+  };
 }
+
+/* ----- Tombol bintang ----- */
 
 function inisialisasiKartuFavorit() {
   const daftar = ambilFavorit();
 
   document.querySelectorAll(KARTU).forEach((card) => {
-    const judulEl = card.querySelector("h3");
-    if (!judulEl) return;
+    if (!card.querySelector("h3")) return;
 
-    const id =
-      card.getAttribute("data-id") ||
-      judulEl.innerText.toLowerCase().trim().replace(/\s+/g, "-");
-    card.setAttribute("data-id", id);
+    const data = dataDariKartu(card);
+    card.setAttribute("data-id", data.id);
 
     let btnFav = card.querySelector(".btn-fav");
     if (!btnFav) {
@@ -140,34 +235,53 @@ function inisialisasiKartuFavorit() {
       card.appendChild(btnFav);
     }
 
-    const aktif = daftar.some((item) => item.id === id);
-    btnFav.classList.toggle("aktif", aktif);
+    btnFav.classList.toggle(
+      "aktif",
+      daftar.some((item) => item.id === data.id),
+    );
 
     btnFav.onclick = (e) => {
       e.preventDefault();
       e.stopPropagation();
-      toggleFavorit(card, id);
+      toggleFavorit(dataDariKartu(card));
     };
   });
+
+  // Halaman isi kisah: tambahkan bintang di pojok kanan atas hero
+  const dataKisah = dataHalamanKisah();
+  const inner = document.querySelector(".kisah-hero-inner");
+  if (dataKisah && inner) {
+    inner.style.position = "relative";
+
+    let btnFav = inner.querySelector(".btn-fav");
+    if (!btnFav) {
+      btnFav = document.createElement("button");
+      btnFav.className = "btn-fav";
+      btnFav.type = "button";
+      btnFav.title = "Simpan ke Favorit";
+      btnFav.innerHTML = `<i data-feather="star"></i>`;
+      inner.appendChild(btnFav);
+    }
+
+    btnFav.classList.toggle(
+      "aktif",
+      daftar.some((item) => item.id === dataKisah.id),
+    );
+    btnFav.onclick = (e) => {
+      e.preventDefault();
+      toggleFavorit(dataKisah);
+    };
+  }
 
   feather.replace();
 }
 
-function toggleFavorit(card, id) {
-  let daftar = ambilFavorit();
-  const index = daftar.findIndex((item) => item.id === id);
+function toggleFavorit(data) {
+  const daftar = ambilFavorit();
+  const index = daftar.findIndex((item) => item.id === data.id);
 
   if (index === -1) {
-    const judul = card.querySelector("h3")?.innerText || "Tanpa Judul";
-    const deskripsi = card.querySelector("p")?.innerText || "";
-    const gambar = normalisasiPath(
-      card.querySelector("img")?.getAttribute("src"),
-    );
-    const link = normalisasiPath(
-      card.querySelector("a.cta")?.getAttribute("href"),
-    );
-
-    daftar.push({ id, judul, deskripsi, gambar, link });
+    daftar.push(data);
   } else {
     daftar.splice(index, 1);
   }
@@ -179,17 +293,21 @@ function toggleFavorit(card, id) {
 
 function perbaruiIkonBintang() {
   const daftar = ambilFavorit();
+  const adaDiDaftar = (id) => daftar.some((item) => item.id === id);
+
   document.querySelectorAll(KARTU).forEach((card) => {
-    const id = card.getAttribute("data-id");
     const btnFav = card.querySelector(".btn-fav");
-    if (btnFav) {
-      btnFav.classList.toggle(
-        "aktif",
-        daftar.some((item) => item.id === id),
-      );
-    }
+    if (btnFav) btnFav.classList.toggle("aktif", adaDiDaftar(card.dataset.id));
   });
+
+  const dataKisah = dataHalamanKisah();
+  const btnKisah = document.querySelector(".kisah-hero .btn-fav");
+  if (dataKisah && btnKisah) {
+    btnKisah.classList.toggle("aktif", adaDiDaftar(dataKisah.id));
+  }
 }
+
+/* ----- Jendela daftar favorit ----- */
 
 function renderModalFavorit() {
   if (!favoritList) return;
@@ -222,8 +340,7 @@ function renderModalFavorit() {
   favoritList.querySelectorAll(".btn-hapus-fav").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idHapus = btn.getAttribute("data-id");
-      const sisa = ambilFavorit().filter((item) => item.id !== idHapus);
-      simpanFavorit(sisa);
+      simpanFavorit(ambilFavorit().filter((item) => item.id !== idHapus));
       perbaruiIkonBintang();
       renderModalFavorit();
     });
@@ -248,6 +365,12 @@ if (closeFavoritBtn && favoritModal) {
 
 window.addEventListener("click", (e) => {
   if (favoritModal && e.target === favoritModal) {
+    favoritModal.classList.remove("active");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && favoritModal) {
     favoritModal.classList.remove("active");
   }
 });
